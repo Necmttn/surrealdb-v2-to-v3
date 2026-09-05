@@ -13,7 +13,7 @@ Use this skill for a cross-version migration or a failure caused by that migrati
 ## Establish the target
 
 Identify the source and target database and SDK versions, the backup, and the intended destination.
-Record source counts and a recoverable backup before an authorized import. Keep the original backup unchanged.
+For an authorized data import, record source counts and a recoverable backup. Keep the original backup unchanged. Schema-only or SDK-only code changes do not require a data export or import.
 Confirm the target environment before a mutation; a local URL alone does not establish that the data is disposable.
 Use environment-provided credentials. Do not print credentials or include live values in documents.
 
@@ -32,7 +32,7 @@ The scripts support dry-run analysis, checkpoints, and resume; consult their hel
 
 ## Completion
 
-Verify schema compatibility, table counts, relation endpoints, and representative records against the preserved source evidence.
+For schema-only work, verify the affected schema against the target version in a disposable environment. For a data import, also verify table counts, relation endpoints, and representative records against the preserved source evidence.
 Run the affected application's relevant checks when SDK or query code changes.
 Report differences, failed records, and unverified checks. A completed import command alone does not prove a successful migration.
 Preserve backups and checkpoints until verification succeeds. Stop dependent mutations when source integrity or the target identity is uncertain.
